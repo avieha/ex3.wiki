@@ -21,27 +21,21 @@ this class contains the following methods:
 every node have a key, weight, info, tag, location(position), dictionary for incoming edges to the node and another one for outgoing edges. Node contains the following methods:
 simple constructor with a given key or and location, method that returns True/False if there's an edge going to given key, 'equals' and 'toString' unique methods to the Node class.
 
-* GeoLocation (inner class in NodeData) - this inner class implements the interface "geo_location" that represents a 3D location object, which contains x,y,z values, and also can build an empty new location object or create one with given values, class also contains an option to calculate the *distance* between given different locatin to ours.
+* GraphAlgo - this class allows you to conduct several algorithms on the graph, you can init a DiGraph to this object and run some functions like:
 
-* DWGraph_Algo - this class allows you to conduct several algorithms on the graph, you can init a directed weighted graph to this object and run some functions like:
 
-      Copy - make a deep copy of the graph
+      Connected Component - checks if the graph is strongly connected around the given node id(returns a list containing all the nodes that connected- 
+      means that you can go from each node to the other node) using an iterative DFS algorithm, then 
+      reversing the graph and run again the DFS from the same node on the reversed graph.
 
-      isConnected - check if the graph is strongly connected(you can go from every node to every node) using a BFS algorithm and the reversing alll 
-       the graph and run agaim the BFS from the same node.
+      ShortestPath - returns a list of nodes of the shortest path between two nodes in the graph(if exists of course). 
 
-      ShortestPathDist - return the shortest path (by the edges weight) between 2 nodes.
+      Save to json - exporting the graph in a JSon text form.
 
-      ShortestPath - return a list of nodes of the shortest path. 
-
-      Save - save a file of the graph in a Json form. in this method we used the GSON library of google
-
-      Load - load a saved Json file and create a new graph. in this method we used the GSON library of google
-
-* Vertex - (inner class in DWGraph_Algo) an inner class that attaches a node with a double weight value to make easy the use of the dijkstra algorithm in the methods, useful for maintaining the shortest path from src to this node.
+      Load from json - load a saved Json file and create a new graph from it.
 
 ## Algorithms
-Dijkstra's algorithm, BFS traversal, Kosaraju's- BFS based simple algorithm that does two BFS traversals of graph.
+Dijkstra's algorithm- for finding the shortest path in a graph, Naive SCC Algorithm- DFS based simple algorithm that does two DFS traversals of graph.
 
 * Dijkstra's algorithm:
 1) Initialize distances of all vertices as infinite.
@@ -69,44 +63,20 @@ Dijkstra's algorithm, BFS traversal, Kosaraju's- BFS based simple algorithm that
 
 The algorithm uses a min-priority queue and runs in time O((|V|+|E|)log |V|) (where |V| is the number of nodes and |E| is the number of edges).
 
-* BFS traversal:
-Let's examine the BFS algorithm on the following undirected graph:
-Node 0 has neighbors: 1, 3, 2
-Node 1 has neighbors: 0
-Node 2 has neighbors: 3, 0
-Node 3 has neighbors: 2, 0
-We can pick any node to start from, so let's start with 1. We repeat the process of adding and removing nodes from the queue until the queue is empty.
-Since they are added to the queue before any nodes "further" away from the starting node are added to the queue, we know the closer ones will be processed first.
-1) We start off by having a queue that contains only node 1
-2) Remove the first element from the queue, in this case 1, mark it as visited
-3) Add all 1's unvisited neighbors to the queue (only 0)
-4) Remove the first element from the queue, in this case 0, mark it as visited
-5) Add all 0's unvisited neighbors to the queue (nodes 3 and 2, 1 has been marked as visited already)
-6) Remove the first element from the queue, in this case 3, mark it as visited
-7) Add all 3's unvisited neighbors to the queue (there are none)
-8) Remove the first element from the queue, in this case 2, mark it as visited
-9) Add all 2's unvisited neighbors to the queue (again, there are none)
-10) The queue is now empty, BFS has finished
-
-Time Complexity: O(V+E) where V is number of vertices in the graph and E is number of edges in the graph.
-
-* Kosaraju's algorithm:
+* DFS 'Naive SCC' algorithm:
 1) Initialize all vertices as not visited.
-2) Do a BFS traversal of graph starting from 
-   any arbitrary vertex v. If BFS traversal 
-   doesn’t visit all vertices, then return false.
-3) Reverse all edges (or find transpose or reverse 
+2) Do a DFS traversal of graph starting from 
+   any arbitrary vertex v, marking each node as 'visited'.
+3) create a copy of Reversed graph (all edges, or find transpose or reverse 
    of graph)
 4) Mark all vertices as not visited in reversed graph.
-5) Again do a BFS traversal of reversed graph starting
-   from same vertex v (Same as step 2). If BFS traversal
-   doesn’t visit all vertices, then return false. 
+5) Again do a DFS traversal of reversed graph starting
+   from same vertex v (Same as step 2).
+6) Comparing both lists we got from the graph&reversed version, finding overlapping lists and adding them to the final list which represents all of the CC in the graph.
    Otherwise, return true.
 
-Two times BFS(2*(V+E))+O(n)= O(V+E)
+Two times DFS(2*(V+E))+O(n)= O(V+E)
 
-* nextNodeDist algorithm (self-made algorithm used in Ex2 class)
-this algorithm runs when the program finds that a certain agent has no destination to go to(-1), then the method is called by 'moveAgents' method with a game_service, agent id and src(represents the current node of the agent). using a HashMap, the algorithm is iterating over the pokemons and finds if one of them is already at another agent's destination, if so it moves to the next pokemon, otherwise it starts calculating if this pokemon is the closest from all the other pokemons, and saves the pokemon's edge. after the iteration has ended, we call the 'shortestpath' (List) from src to the pokemon's edge dest, and returns back the second object on the way-list to the 'moveAgents'.
 
 ## gameClient
 

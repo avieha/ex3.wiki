@@ -85,6 +85,7 @@ Two times DFS(2*(V+E))+O(n)= O(V+E)
 
 ## Runtime_Comparison
 * Runtime Comparison between diffrent implementations - Java, Python and NetworkX library on Python.
+the Tests were done on a PC with Intel i7 processor, with 4 cores.
 10X80 - graph with 10 nodes and 80 edges
 100X800 - graph with 100 nodes and 800 edges
 1000X8000 - graph with 1000 nodes and 8000 edges

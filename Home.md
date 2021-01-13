@@ -6,24 +6,22 @@
 This project is made of two classes. at the first class called DiGraph we've implemented a directed weighted graph, and at the second class 
 we've created an special objects the loads into itself a DiGraph object and let's us 'manipulate' it with some algorithms.
 
-## Game Directories
-* [API](#api)
-* [Algorithms](#algorithms)
-* [gameClient](#gameClient)
+## Directories
+
+* [DiGraph](#DiGraph)
+* [GraphAlgo](#GraphAlgo)
 * [Sources](#sources)
 
-## API
-* NodeData- this class implements the interface of "node_data" and it represent the nodes in the graph.
-every node have a key, weight, info, tag and a location. NodeData contains the following methods:
-simple constructor with a given key,method that returns given node's key, methods to set\get the node's location,tag(used in algorithms),info and weight, 'equals' and 'toString' unique methods to the NodeData.
+## DiGraph
+* DiGraph- this class represents the graph and it has an inner class "Node".
+this class contains the following methods:
+"get_node"- a method that returns a specific node according to a given id, "get_edge"- methods that returns an edge(if exsists) to a given source and destination, "add_node- "a method to add a new node to the graph(if not exists already), "add_edge"- a method to connect two nodes with given weight(or just update an exist edge with new weight),"get_all_v"- a method to get a collection of all nodes in the graph, "all_out_edges_of_node"- method to get all edges that goes out from  a specific node and "all_in_edges_of_node" to get the incoming edges into a node,"remove_node"- method for removing a node from the graph(and all edges goes in/out of him),"remove_edge"- remove an edge from the graph,and methods to get general details about the graph- "v_size"- number of nodes,"e_size"- number of edges and "get_mc"- modification counter, unique 'toString' and 'equals' methods.
+
+* Node - this class represents the nodes in the graph.
+every node have a key, weight, info, tag, location(position), dictionary for incoming edges to the node and another one for outgoing edges. Node contains the following methods:
+simple constructor with a given key or and location, method that returns True/False if there's an edge going to given key, 'equals' and 'toString' unique methods to the Node class.
 
 * GeoLocation (inner class in NodeData) - this inner class implements the interface "geo_location" that represents a 3D location object, which contains x,y,z values, and also can build an empty new location object or create one with given values, class also contains an option to calculate the *distance* between given different locatin to ours.
-
-* DWGraph_DS- this class represents the graph and it has an inner class "EdgeData".
-this class contains the following methods:
-a method that returns a specific node according to a given id, a methods that returns and edge(if exsists) to a given source and destination, a method to add a new node to the graph(if not exists already), a method to connect two nodes with given weight(or just update an exist edge with new weight),method to get a collection of all nodes in the graph, method to get all edges that goes out from  a specific node, method for removing a node from the graph(and all edges goes in/out of him), remove an edge from the graph,and methods to get general details about the graph- number of nodes, number of edges and modification counter, unique 'toString' and 'equals' methods.
-
-* EdgeData -  (inner class in DWGraph_DS) implements the interface "edge_data" and represents the edges which connect the nodes, every edge have a positive weight, a source- the node the edge came from, a destination- the node the edge goes to, info and tag(used basically for algorithms).
 
 * DWGraph_Algo - this class allows you to conduct several algorithms on the graph, you can init a directed weighted graph to this object and run some functions like:
 

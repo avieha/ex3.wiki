@@ -21,6 +21,7 @@ this class contains the following methods:
 every node have a key, weight, info, tag, location(position), dictionary for incoming edges to the node and another one for outgoing edges. Node contains the following methods:
 simple constructor with a given key or and location, method that returns True/False if there's an edge going to given key, 'equals' and 'toString' unique methods to the Node class.
 
+## GraphAlgo
 * GraphAlgo - this class allows you to conduct several algorithms on the graph, you can init a DiGraph to this object and run some functions like:
 
       Connected Component - checks if the graph is strongly connected around the given node id(returns a list containing all the nodes that connected- 
@@ -92,7 +93,7 @@ Two times DFS(2*(V+E))+O(n)= O(V+E)
 
 <img width="625" alt="Runtime comparison" src="https://user-images.githubusercontent.com/73400995/104447057-f007b800-55a3-11eb-8c67-0b07e205c486.png">
 
-_the test were taken on 6 different size graphs_
+_the shown time is in seconds, test were taken on 6 different size graphs_
 
 
 ## Sources

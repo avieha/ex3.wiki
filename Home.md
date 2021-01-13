@@ -23,16 +23,20 @@ simple constructor with a given key or and location, method that returns True/Fa
 
 * GraphAlgo - this class allows you to conduct several algorithms on the graph, you can init a DiGraph to this object and run some functions like:
 
-
       Connected Component - checks if the graph is strongly connected around the given node id(returns a list containing all the nodes that connected- 
       means that you can go from each node to the other node) using an iterative DFS algorithm, then 
       reversing the graph and run again the DFS from the same node on the reversed graph.
+
+      Connected Components- by using the above method(connected component(id)) this method returns all SCC in the graph, not specifically around some 
+      node.
 
       ShortestPath - returns a list of nodes of the shortest path between two nodes in the graph(if exists of course). 
 
       Save to json - exporting the graph in a JSon text form.
 
       Load from json - load a saved Json file and create a new graph from it.
+
+      Plot - this method visualizes the graph using matplot library in python, allowing us to see the given graph with arrows, direction and node numbers.
 
 ## Algorithms
 Dijkstra's algorithm- for finding the shortest path in a graph, Naive SCC Algorithm- DFS based simple algorithm that does two DFS traversals of graph.
@@ -78,53 +82,21 @@ The algorithm uses a min-priority queue and runs in time O((|V|+|E|)log |V|) (wh
 Two times DFS(2*(V+E))+O(n)= O(V+E)
 
 
-## gameClient
+* Runtime Comparison between diffrent implementations - Java, Python and NetworkX library on Python.
+10X80 - graph with 10 nodes and 80 edges
+100X800 - graph with 100 nodes and 800 edges
+1000X8000 - graph with 1000 nodes and 8000 edges
+10000X80000 - graph with 10000 nodes and 80000 edges
+20000X160000 - graph with 20,000 nodes and 160,000 edges
+30000X240000 - graph with 30,000 nodes and 240,000 edges
 
-* CL_Agent - this class represents and agent, including id, score, location on the graph, speed, current edge and current node. the agent also contains a DWGraph_DS which represents the graph of the game.
-the agent contains following methods:
-'update' to load the details for the agent from a json file, and 'tostring' & 'toJSON' to do the opposite. 
-getters/setters to most of the variables(curr/next node, speed, value, location, money).
+<img width="625" alt="Runtime comparison" src="https://user-images.githubusercontent.com/73400995/104447057-f007b800-55a3-11eb-8c67-0b07e205c486.png">
 
-* CL_Pokemon - this class represents a pokemon object, including info such as location, value and specific edge where it lyies on.
-the pokemon contains the following methods:
-get/set current edge, get location, get type(indicates the specific edge the pokemon lyies on), get value of the pokemon.
+_the test were taken on 6 different size graphs_
 
-* Arena - This class represents a multi Agents Arena which move on a graph - grabs Pokemons and. including list's that represents the current pokemons, agents and current graph. this is basically where the game happens. 
-this class contains following methods:
-setters/getters for each list, agents, pokemons, graph info.
-Also contains some static methods:
-getAgents- turns a JSON string of agents into a list of CL_Agent.
-json2Pokemons- turns a JSON string of pokemons into a list of CL_Pokemon.
-UpdateEdge&isOnEdge- calculating for a pokemon his edge according to his Geo Location object.
-Range2D & Range2Range - calcultaing the graph's range(helps to determine the graph size).
-
-* Login - this class represents the Login screen at the beginning of the game, where client can enter id and level number.
-
-![image](https://user-images.githubusercontent.com/73400995/102615673-f63e7c00-413e-11eb-9869-609eac02b420.png)
-
-_Login screen example_
-
-the login screen will continue to the game **only after** it made sure that the ID entered is correct(9 digits, numbers only, not 000000000)
-
-![image](https://user-images.githubusercontent.com/73400995/102615810-3140af80-413f-11eb-8480-91b70a44a393.png)
-
-_invalid id message_
-
-
-* MyFrame - This class represents GUI class to present the pokemons game on a graph, with countdown & agents scores shown on the screen.
-the frame contains the Arena on which the game runs all the time, and a Range2Range object in order to let the window the abillity to be resizable, also contains a countdown that gets from the server which shows how much more time left to the game's end.
-this class contains the following methods:
-builder, update-keeps the frame updated with current info from the game server, update frame- which refreshs the window along the game, paint & paint components which calls the other methods such as draw info, draw agents, draw pokemons, draw clock, draw node and draw edge at every 'move' of the game.
-
-* Ex2 - this class represents the main program which takes details from the client (id and level number), initializes and run the game using Thread.
-this class contains 5 objects such as level number, id of the player, a 'window' to show the game runnig, an 'Arena' to put into the game and a HashMap to be used by the algorithms that calculates the best itinerary for each agent.
-
-![image](https://user-images.githubusercontent.com/73400995/102698421-badaa500-4245-11eb-9a82-48beaa5d3186.png)
-
-_Exapmle: the game running level 22 with id 123456789_
 
 ## Sources
 
 Dijkstra's algorithm: https://www.geeksforgeeks.org/dijkstras-shortest-path-algorithm-using-priority_queue-stl/
 
-BFS algorithm: https://stackabuse.com/graphs-in-java-breadth-first-search-bfs/ 
+DFS algorithm(recursive, we've modified it to an iterative one): https://www.geeksforgeeks.org/depth-first-search-or-dfs-for-a-graph/ 

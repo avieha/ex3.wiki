@@ -10,7 +10,7 @@ we've created an special objects the loads into itself a DiGraph object and let'
 
 * [DiGraph](#DiGraph)
 * [GraphAlgo](#GraphAlgo)
-* [Runtime Comparison](#Runtime Comparison)
+* [Runtime_Comparison](#Runtime_Comparison)
 * [Sources](#sources)
 
 ## DiGraph
@@ -83,7 +83,7 @@ The algorithm uses a min-priority queue and runs in time O((|V|+|E|)log |V|) (wh
 
 Two times DFS(2*(V+E))+O(n)= O(V+E)
 
-## Runtime Comparison
+## Runtime_Comparison
 * Runtime Comparison between diffrent implementations - Java, Python and NetworkX library on Python.
 10X80 - graph with 10 nodes and 80 edges
 100X800 - graph with 100 nodes and 800 edges

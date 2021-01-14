@@ -13,6 +13,9 @@ we've created an special objects the loads into itself a DiGraph object and let'
 * [Runtime_Comparison](#Runtime_Comparison)
 * [Sources](#sources)
 
+![pack](https://user-images.githubusercontent.com/73400995/104573144-3c62fe80-565d-11eb-83fe-10b7b491af14.jpg)
+_Classes and Interfaces inheritance_
+
 ## DiGraph
 * DiGraph- this class represents the graph and it has an inner class "Node".
 this class contains the following methods:
